@@ -5,7 +5,7 @@ A side-scrolling platformer in Python and pygame. The prototype has the base it 
 ## Running
 
 ```bash
-pip install pygame-ce
+pip install -r requirements.txt
 python main.py
 ```
 
@@ -30,8 +30,7 @@ The project follows the basic game template of [conventions](https://github.com/
 Publishing a release on GitHub builds the game for Windows, macOS and Linux and attaches a zip for each to it (`.github/workflows/release.yml`). Each zip holds the whole game in a single executable, made by PyInstaller, which builds only for the system it runs on; zipped, it keeps its permission to run on Linux and the links inside the app on macOS. The executables are not signed: Windows and macOS warn the first time one is opened. Only the Linux build has been run so far; the Windows and macOS builds and uploading the zips to itch.io or Steam have not been tried. To build one for the system you are on:
 
 ```bash
-pip install pygame-ce
-pip install -r requirements-build.txt
+pip install -r requirements.txt -r requirements-build.txt
 python scripts/build.py <version>
 ```
 
