@@ -9,14 +9,20 @@ pip install pygame-ce
 python main.py
 ```
 
-Arrow keys or `WASD` move Milo.
+Arrow keys or `WASD` move Milo. `python main.py <seed>` opens the game of a seed; the window's title shows it. Nothing in the game is drawn at random yet, so for now every seed gives the same game.
 
 ## Structure
 
-| Folder | Holds |
-| ------ | ----- |
-| `entities/` | `Character`, which moves and animates a skin, and `Player`, the character the keyboard controls. |
-| `graphics/` | The sprite sheet reader and `CharacterSkin`, which cuts a character's frames for each direction. |
+The project follows the basic game template of [conventions](https://github.com/felipe-coletti/conventions/tree/main/docs/folder-structure/game).
+
+| Path | Holds |
+| ---- | ----- |
+| `src/world.py` | The rules, without pygame: `Character`, which walks and keeps the frame of its walk, and `World`, with Milo in it. The world advances by a fixed step, `STEP` in `src/settings.py`, however long a frame takes. |
+| `src/game.py` | The window, the loop, the keys and the drawing. |
+| `src/graphics/` | The sprite sheet reader and `CharacterSkin`, which cuts a character's frames for each direction. |
+| `src/resources.py` | Where the assets are, also inside a built executable. |
+| `src/settings.py` | The constants of the game. |
+| `tests/` | Tests of the world and of the loop, run with no window. |
 | `assets/images/` | The sprites of Milo and Spark and the background of the scene. |
 
 ## Releases

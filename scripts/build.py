@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 NAME = 'milo-and-spark'
 
 # Folders the game reads at run time, kept at the same place inside the
-# executable (see game.py).
+# executable (see src/resources.py).
 DATA = ('assets',)
 
 SYSTEMS = {'Windows': 'windows', 'Darwin': 'macos', 'Linux': 'linux'}
@@ -40,6 +40,8 @@ def build(version):
         '--windowed',
         '--name',
         NAME,
+        '--paths',
+        str(ROOT / 'src'),
         '--distpath',
         str(dist),
         '--workpath',
