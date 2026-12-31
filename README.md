@@ -5,8 +5,11 @@ A side-scrolling platformer in Python and pygame. The prototype has the base it 
 ## Running
 
 ```bash
-pip install -r requirements.txt
+pip install -r requirements.txt -r requirements-dev.txt
 python main.py
+python -m unittest
+ruff check
+ruff format --check
 ```
 
 Arrow keys or `WASD` move Milo. `python main.py <seed>` opens the game of a seed; the window's title shows it. Nothing in the game is drawn at random yet, so for now every seed gives the same game.
