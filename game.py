@@ -17,6 +17,7 @@ class Game:
 
         skin = CharacterSkin(
             os.path.join(
+                os.path.dirname(os.path.abspath(__file__)),
                 "assets",
                 "images",
                 "characters",
